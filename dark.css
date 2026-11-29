@@ -133,3 +133,33 @@ video {
     width: 100%;
   }
 }
+
+/* =========================================================
+   PHOTO COLLECTIONS: BY CONTINENT / BY THEME
+   Beide Bereiche verwenden bewusst dasselbe Kachel-Design.
+   ========================================================= */
+
+.collection-subheading {
+  margin: 42px 0 18px;
+  font: 700 clamp(17px, 1.8vw, 21px)/1.2 "Manrope", sans-serif;
+  letter-spacing: -0.4px;
+  color: var(--text);
+}
+
+.theme-collections {
+  margin-top: 42px;
+}
+
+.theme-collections .collection-subheading {
+  margin-top: 0;
+}
+
+@media (max-width: 620px) {
+  .collection-subheading {
+    margin: 32px 0 14px;
+  }
+
+  .theme-collections {
+    margin-top: 34px;
+  }
+}
