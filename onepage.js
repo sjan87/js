@@ -34,6 +34,7 @@
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxGpxDownload = document.getElementById("lightbox-gpx-download");
   const lightboxClose = document.querySelector(".lightbox__close");
   const lightboxPrev = document.querySelector(".lightbox__prev");
   const lightboxNext = document.querySelector(".lightbox__next");
@@ -306,6 +307,22 @@
     lightboxCaption.textContent = heading
       ? heading.textContent
       : image.alt;
+
+    // GPX-Download nur für Fotos aus den Theme-Sammlungen anzeigen.
+    if (lightboxGpxDownload) {
+      const gpxFile = card.dataset.gpx;
+      lightboxGpxDownload.hidden = !gpxFile;
+
+      if (gpxFile) {
+        lightboxGpxDownload.href = gpxFile;
+        lightboxGpxDownload.setAttribute(
+          "download",
+          gpxFile.split("/").pop()
+        );
+      } else {
+        lightboxGpxDownload.removeAttribute("href");
+      }
+    }
   }
 
   // Klicks auf Fotos in der Kontinent-Galerie
